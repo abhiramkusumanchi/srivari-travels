@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – Srivari Travels</title>
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ============================================================
+  LOGIN SCREEN
+============================================================ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-brand">
+      <i class="fas fa-car-side"></i>
+      <h1>Srivari Travels</h1>
+      <p>Admin Panel</p>
+    </div>
+    <form id="loginForm">
+      <div class="lf-group">
+        <label>Username</label>
+        <div class="lf-input-wrap"><i class="fas fa-user"></i><input type="text" id="loginUsername" placeholder="admin" required /></div>
+      </div>
+      <div class="lf-group">
+        <label>Password</label>
+        <div class="lf-input-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+          <button type="button" class="pw-toggle" onclick="togglePw()"><i class="fas fa-eye" id="pwEye"></i></button>
+        </div>
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button type="submit" class="login-btn" id="loginBtn">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+    </form>
+    <a href="/" class="back-to-site"><i class="fas fa-arrow-left"></i> Back to website</a>
+  </div>
+</div>
+
+<!-- ============================================================
+  ADMIN APP
+============================================================ -->
+<div id="adminApp" class="admin-app" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-car-side"></i>
+      <span>Srivari<strong>Travels</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('dashboard')">
+        <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+      </button>
+      <button class="nav-item" onclick="showSection('bookings')">
+        <i class="fas fa-calendar-check"></i><span>Bookings</span>
+        <span class="nav-badge" id="pendingBadge"></span>
+      </button>
+      <button class="nav-item" onclick="showSection('calendar')">
+        <i class="fas fa-calendar-days"></i><span>Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showSection('cars')">
+        <i class="fas fa-car"></i><span>Manage Cars</span>
+      </button>
+      <button class="nav-item" onclick="showSection('discounts')">
+        <i class="fas fa-tag"></i><span>Discounts</span>
+      </button>
+      <button class="nav-item" onclick="showSection('settings')">
+        <i class="fas fa-gear"></i><span>Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="adminUserLabel" class="admin-user"><i class="fas fa-user-circle"></i> admin</span>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <h2 class="topbar-title" id="topbarTitle">Dashboard</h2>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" class="topbar-btn"><i class="fas fa-external-link-alt"></i> View Site</a>
+        <div class="support-pills">
+          <a href="tel:9391661915" class="support-pill support-phone" title="Call Support">
+            <i class="fas fa-phone"></i>
+            <span>9391661915</span>
+          </a>
+          <a href="mailto:eeswararaokusumanchi@gmail.com" class="support-pill support-email" title="Email Support">
+            <i class="fas fa-envelope"></i>
+            <span>Email</span>
+          </a>
+          <a href="https://wa.me/919391661915" target="_blank" class="support-pill support-wa" title="WhatsApp Support">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── DASHBOARD ──────────────────────────────────────── -->
+    <section class="panel" id="dashboardPanel">
+      <div class="stats-grid" id="statsGrid">
+        <!-- Filled by JS -->
+      </div>
+      <div class="dashboard-row">
+        <div class="dash-card">
+          <h3><i class="fas fa-clock"></i> Recent Bookings</h3>
+          <table class="admin-table" id="recentTable">
+            <thead><tr><th>Booking ID</th><th>Customer</th><th>Car</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="recentTbody"></tbody>
+          </table>
+        </div>
+        <div class="dash-card">
+          <h3><i class="fas fa-chart-line"></i> This Week's Revenue</h3>
+          <div id="revenueChart" class="revenue-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BOOKINGS ───────────────────────────────────────── -->
+    <section class="panel" id="bookingsPanel" style="display:none">
+      <div class="panel-toolbar">
+        <div class="toolbar-filters">
+          <input type="text" id="searchInput" placeholder="Search name, phone, ID..." oninput="debounceSearch()" />
+          <select id="statusFilter" onchange="loadBookings()">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <select id="carFilter" onchange="loadBookings()">
+            <option value="all">All Cars</option>
+          </select>
+          <input type="date" id="fromDate" onchange="loadBookings()" placeholder="From" />
+          <input type="date" id="toDate" onchange="loadBookings()" placeholder="To" />
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn-export" onclick="exportBookings()"><i class="fas fa-download"></i> Export Excel</button>
+          <button class="btn-refresh" onclick="loadBookings()"><i class="fas fa-refresh"></i></button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table" id="bookingsTable">
+          <thead>
+            <tr>
+              <th>Booking ID</th><th>Customer</th><th>Car</th>
+              <th>Pickup</th><th>Return</th><th>Days</th>
+              <th>Total</th><th>Status</th><th>Contact</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="bookingsPagination"></div>
+    </section>
+
+    <!-- ── CALENDAR ───────────────────────────────────────── -->
+    <section class="panel" id="calendarPanel" style="display:none">
+      <div class="calendar-toolbar">
+        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+        <h3 id="calendarTitle"></h3>
+        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="calendar-legend">
+        <span class="legend-dot pending"></span>Pending
+        <span class="legend-dot confirmed"></span>Confirmed
+        <span class="legend-dot completed"></span>Completed
+        <span class="legend-dot cancelled"></span>Cancelled
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="calendar-detail" id="calendarDetail" style="display:none">
+        <h4 id="calendarDetailTitle"></h4>
+        <div id="calendarDetailList"></div>
+      </div>
+    </section>
+
+    <!-- ── CARS ───────────────────────────────────────────── -->
+    <section class="panel" id="carsPanel" style="display:none">
+      <div class="panel-toolbar">
+        <h3>Fleet Management</h3>
+        <button class="btn-primary-sm" onclick="openCarModal()"><i class="fas fa-plus"></i> Add New Car</button>
+      </div>
+      <div class="cars-admin-grid" id="carsAdminGrid"></div>
+    </section>
+
+    <!-- ── DISCOUNTS ──────────────────────────────────────── -->
+    <section class="panel" id="discountsPanel" style="display:none">
+      <div class="panel-toolbar">
+        <h3>Discount Codes</h3>
+        <button class="btn-primary-sm" onclick="openDiscountModal()"><i class="fas fa-plus"></i> Create Code</button>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Code</th><th>Type</th><th>Value</th><th>Valid From</th><th>Valid To</th><th>Used / Limit</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="discountsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS ───────────────────────────────────────── -->
+    <section class="panel" id="settingsPanel" style="display:none">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3><i class="fas fa-building"></i> Business Info</h3>
+          <form id="settingsForm">
+            <div class="sf-group"><label>Business Name</label><input type="text" id="sBusinessName" /></div>
+            <div class="sf-group"><label>Phone</label><input type="tel" id="sPhone" /></div>
+            <div class="sf-group"><label>Email</label><input type="email" id="sEmail" /></div>
+            <div class="sf-group"><label>Address</label><input type="text" id="sAddress" /></div>
+            <div class="sf-group"><label>WhatsApp Number (with country code, no +)</label><input type="text" id="sWhatsapp" placeholder="919876543210" /></div>
+            <div class="sf-group"><label>Website URL</label><input type="text" id="sWebsite" /></div>
+            <div class="sf-group toggle-group">
+              <label>WhatsApp Notifications</label>
+              <label class="toggle">
+                <input type="checkbox" id="sWaNotif" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <button type="submit" class="btn-save"><i class="fas fa-save"></i> Save Settings</button>
+          </form>
+        </div>
+        <div class="settings-card">
+          <h3><i class="fas fa-headset"></i> Customer Support Widget</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:18px">These appear on the customer site as a support icon. Customers can tap to call, email, or WhatsApp.</p>
+          <form id="supportForm">
+            <div class="sf-group">
+              <label><i class="fas fa-phone" style="color:#1e3c72;margin-right:6px"></i>Support Phone</label>
+              <input type="tel" id="sSupportPhone" placeholder="e.g. 9391661915" />
+            </div>
+            <div class="sf-group">
+              <label><i class="fas fa-envelope" style="color:#f5a623;margin-right:6px"></i>Support Email</label>
+              <input type="email" id="sSupportEmail" placeholder="e.g. support@srivaritravels.com" />
+            </div>
+            <div class="sf-group">
+              <label><i class="fab fa-whatsapp" style="color:#25d366;margin-right:6px"></i>Support WhatsApp (with country code, no +)</label>
+              <input type="text" id="sSupportWhatsapp" placeholder="e.g. 919391661915" />
+            </div>
+            <div id="supportMsg" class="settings-msg"></div>
+            <button type="submit" class="btn-save"><i class="fas fa-save"></i> Save Support Info</button>
+          </form>
+        </div>
+        <div class="settings-card">
+          <h3><i class="fas fa-lock"></i> Change Password</h3>
+          <form id="passwordForm">
+            <div class="sf-group"><label>Current Password</label><input type="password" id="currentPw" required /></div>
+            <div class="sf-group"><label>New Password</label><input type="password" id="newPw" required minlength="6" /></div>
+            <div class="sf-group"><label>Confirm New Password</label><input type="password" id="confirmPw" required /></div>
+            <div id="pwMsg" class="settings-msg"></div>
+            <button type="submit" class="btn-save"><i class="fas fa-key"></i> Update Password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-content -->
+</div><!-- /adminApp -->
+
+<!-- ============================================================
+  CAR MODAL
+============================================================ -->
+<div class="modal-overlay" id="carModal" style="display:none">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <h3 id="carModalTitle">Add New Car</h3>
+      <button class="modal-close" onclick="closeCarModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="carForm">
+      <input type="hidden" id="carId" />
+      <div class="modal-grid">
+        <div class="mf-group"><label>Car Name *</label><input type="text" id="carName" required /></div>
+        <div class="mf-group"><label>Type *</label>
+          <select id="carType">
+            <option>Sedan</option><option>SUV</option><option>Luxury</option>
+            <option>Hatchback</option><option>MUV</option><option>Other</option>
+          </select>
+        </div>
+        <div class="mf-group"><label>Seats *</label><input type="number" id="carSeats" min="2" max="12" required /></div>
+        <div class="mf-group"><label>Transmission *</label>
+          <select id="carTrans"><option>Automatic</option><option>Manual</option></select>
+        </div>
+        <div class="mf-group"><label>Price Per Day (₹) *</label><input type="number" id="carPrice" min="100" required /></div>
+        <div class="mf-group full">
+          <label>Car Image</label>
+          <div class="image-upload-row">
+            <input type="text" id="carImage" placeholder="Paste image URL, or upload below..." style="flex:1" />
+            <label class="btn-upload-img" title="Upload from computer">
+              <i class="fas fa-upload"></i> Upload
+              <input type="file" id="carImageFile" accept="image/*" style="display:none" onchange="uploadCarImage(this)" />
+            </label>
+          </div>
+          <div id="carImagePreviewWrap" style="display:none;margin-top:8px">
+            <img id="carImagePreview" src="" alt="preview" style="height:80px;border-radius:8px;object-fit:cover;border:1px solid var(--border)" />
+            <small id="carImageUploadStatus" style="margin-left:8px;color:var(--success)"></small>
+          </div>
+        </div>
+        <div class="mf-group full"><label>Features (comma-separated)</label><input type="text" id="carFeatures" placeholder="AC, Bluetooth, Sunroof" /></div>
+        <div class="mf-group toggle-group">
+          <label>Available for Booking</label>
+          <label class="toggle"><input type="checkbox" id="carAvailable" checked /><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeCarModal()">Cancel</button>
+        <button type="submit" class="btn-primary-sm"><i class="fas fa-save"></i> Save Car</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+  DISCOUNT MODAL
+============================================================ -->
+<div class="modal-overlay" id="discountModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="discountModalTitle">Create Discount Code</h3>
+      <button class="modal-close" onclick="closeDiscountModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="discountForm">
+      <input type="hidden" id="discountId" />
+      <div class="mf-group"><label>Code *</label><input type="text" id="dCode" required style="text-transform:uppercase" /></div>
+      <div class="modal-grid">
+        <div class="mf-group"><label>Type *</label>
+          <select id="dType">
+            <option value="percentage">Percentage (%)</option>
+            <option value="fixed">Fixed Amount (₹)</option>
+          </select>
+        </div>
+        <div class="mf-group"><label>Value *</label><input type="number" id="dValue" min="1" required /></div>
+        <div class="mf-group"><label>Valid From</label><input type="date" id="dFrom" /></div>
+        <div class="mf-group"><label>Valid To</label><input type="date" id="dTo" /></div>
+        <div class="mf-group"><label>Usage Limit (0 = unlimited)</label><input type="number" id="dLimit" min="0" value="0" /></div>
+        <div class="mf-group toggle-group">
+          <label>Active</label>
+          <label class="toggle"><input type="checkbox" id="dActive" checked /><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeDiscountModal()">Cancel</button>
+        <button type="submit" class="btn-primary-sm"><i class="fas fa-save"></i> Save Code</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+  BOOKING DETAIL MODAL
+============================================================ -->
+<div class="modal-overlay" id="bookingModal" style="display:none">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <h3>Booking Details</h3>
+      <button class="modal-close" onclick="closeBookingModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="bookingDetailContent" class="booking-detail"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

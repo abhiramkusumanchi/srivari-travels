@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srivari Travels – Premium Car Rental</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Icons via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ============================================================
+  MODE TOGGLE BAR
+============================================================ -->
+<div class="mode-bar">
+  <div class="mode-pills">
+    <button class="mode-pill mode-active"><i class="fas fa-user"></i> Customer Site</button>
+    <a href="/admin" class="mode-pill"><i class="fas fa-th-large"></i> Admin Panel</a>
+  </div>
+</div>
+
+<!-- ============================================================
+  NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-icon"><i class="fas fa-car-side"></i></div>
+      <span>Srivari <strong>Travels</strong></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home');return false" class="nav-active" data-page="home">Home</a></li>
+      <li><a href="#" onclick="showPage('fleet');return false" data-page="fleet">Our Fleet</a></li>
+      <li><a href="#" onclick="showPage('booking');return false" data-page="booking">Book Now</a></li>
+      <li><a href="#" onclick="showPage('why-us');return false" data-page="why-us">Why Us</a></li>
+      <li><a href="#" onclick="showPage('status');return false" data-page="status">My Booking</a></li>
+    </ul>
+    <button class="nav-book-btn" onclick="showPage('fleet')">Book a Car <i class="fas fa-arrow-right"></i></button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+  PAGE: HOME
+============================================================ -->
+<div class="page-section page-active" id="page-home">
+
+<!-- ============================================================
+  HERO – Full bleed photo
+============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+
+  <!-- Text content -->
+  <div class="hero-body">
+    <div class="hero-tagline-pill">
+      <span class="tagline-dot"></span>
+      Premium Car Rental Service
+    </div>
+
+    <h1 class="hero-h1">
+      Drive in Style<br>
+      <span class="hero-accent">Across India</span>
+    </h1>
+
+    <p class="hero-sub">
+      Sedans, SUVs, and luxury cars — self-drive or with a
+      professional chauffeur. Booked in minutes, ready when you are.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num">500+</span>
+        <span class="hstat-lbl">Happy Customers</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num">50+</span>
+        <span class="hstat-lbl">Cars Available</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num">5 <i class="fas fa-star"></i></span>
+        <span class="hstat-lbl">Rated Service</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search block -->
+  <div class="hero-search-block">
+    <div class="hsb-tabs">
+      <button class="hsb-tab hsb-tab-active" onclick="this.closest('.hero-search-block').querySelectorAll('.hsb-tab').forEach(t=>t.classList.remove('hsb-tab-active'));this.classList.add('hsb-tab-active')">
+        <i class="fas fa-car"></i> Self-Drive
+      </button>
+      <button class="hsb-tab" onclick="this.closest('.hero-search-block').querySelectorAll('.hsb-tab').forEach(t=>t.classList.remove('hsb-tab-active'));this.classList.add('hsb-tab-active')">
+        <i class="fas fa-user-tie"></i> With Chauffeur
+      </button>
+    </div>
+    <div class="hsb-fields">
+      <div class="hsb-field">
+        <span class="hsb-label">PICK-UP LOCATION</span>
+        <div class="hsb-val">
+          <i class="fas fa-map-marker-alt hsb-ico"></i>
+          <input type="text" placeholder="Hyderabad" />
+        </div>
+      </div>
+      <div class="hsb-sep"></div>
+      <div class="hsb-field">
+        <span class="hsb-label">PICK-UP DATE</span>
+        <div class="hsb-val">
+          <i class="fas fa-calendar-alt hsb-ico"></i>
+          <input type="date" id="quickPickup" />
+        </div>
+      </div>
+      <div class="hsb-sep"></div>
+      <div class="hsb-field">
+        <span class="hsb-label">RETURN DATE</span>
+        <div class="hsb-val">
+          <i class="fas fa-calendar-check hsb-ico"></i>
+          <input type="date" id="quickReturn" />
+        </div>
+      </div>
+      <button class="hsb-search-btn" onclick="showPage('fleet')" style="border-radius:0 16px 0 0">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  FEATURES STRIP
+============================================================ -->
+<section class="features-strip">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon"><i class="fas fa-shield-halved"></i></div>
+      <div>
+        <strong>Fully Insured</strong>
+        <span>All vehicles covered</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon"><i class="fas fa-headset"></i></div>
+      <div>
+        <strong>24/7 Support</strong>
+        <span>Always here for you</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon"><i class="fas fa-gas-pump"></i></div>
+      <div>
+        <strong>Fuel Included</strong>
+        <span>No hidden charges</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon"><i class="fas fa-map-location-dot"></i></div>
+      <div>
+        <strong>GPS Tracking</strong>
+        <span>Available on request</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-home -->
+
+<!-- ============================================================
+  PAGE: FLEET
+============================================================ -->
+<section class="page-section fleet-section" id="page-fleet">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">Our Fleet</span>
+      <h2>Choose Your Perfect Ride</h2>
+      <p>From comfortable sedans to premium luxury cars – find the vehicle that fits your journey.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>Vehicle Type</label>
+        <div class="filter-buttons" id="typeFilter">
+          <button class="filter-btn active" data-type="all">All</button>
+          <button class="filter-btn" data-type="Sedan">Sedan</button>
+          <button class="filter-btn" data-type="SUV">SUV</button>
+          <button class="filter-btn" data-type="Luxury">Luxury</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Transmission</label>
+        <div class="filter-buttons" id="transFilter">
+          <button class="filter-btn active" data-trans="all">All</button>
+          <button class="filter-btn" data-trans="Automatic">Automatic</button>
+          <button class="filter-btn" data-trans="Manual">Manual</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Min Seats</label>
+        <select id="seatsFilter" class="filter-select">
+          <option value="">Any</option>
+          <option value="5">5+ Seats</option>
+          <option value="7">7+ Seats</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Max Price/Day</label>
+        <select id="priceFilter" class="filter-select">
+          <option value="">Any</option>
+          <option value="3000">Under ₹3,000</option>
+          <option value="6000">Under ₹6,000</option>
+          <option value="10000">Under ₹10,000</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cars Grid -->
+    <div class="cars-grid" id="carsGrid">
+      <div class="loading-state">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading vehicles...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</section><!-- /page-fleet -->
+
+<!-- ============================================================
+  PAGE: BOOKING
+============================================================ -->
+<section class="page-section booking-section" id="page-booking">
+  <div class="booking-page-wrap">
+
+    <!-- Page header -->
+    <div class="booking-page-header">
+      <h1>Book Your Car</h1>
+      <p>Fill in the details below — we'll confirm within 30 minutes.</p>
+    </div>
+
+    <div class="booking-layout">
+
+      <!-- LEFT: Form -->
+      <div class="booking-form-col">
+        <form class="booking-form" id="bookingForm" novalidate>
+
+          <!-- Step 1 -->
+          <div class="bk-step">
+            <div class="bk-step-hdr">
+              <span class="bk-step-num">1</span>
+              <div>
+                <h3>Select Car &amp; Dates</h3>
+                <p>Choose your vehicle and travel period</p>
+              </div>
+            </div>
+            <div class="bk-fields">
+              <div class="bk-field full">
+                <label for="bookingCar">Vehicle <span class="req">*</span></label>
+                <select id="bookingCar" name="car_id" required>
+                  <option value="">— Choose a car —</option>
+                </select>
+              </div>
+              <div class="bk-field">
+                <label for="pickupDate">Pickup Date <span class="req">*</span></label>
+                <input type="date" id="pickupDate" name="pickup_date" required />
+              </div>
+              <div class="bk-field">
+                <label for="returnDate">Return Date <span class="req">*</span></label>
+                <input type="date" id="returnDate" name="return_date" required />
+              </div>
+            </div>
+            <div class="selected-car-preview" id="selectedCarPreview" style="display:none">
+              <img id="previewImg" src="" alt="" />
+              <div class="preview-details">
+                <h4 id="previewName"></h4>
+                <div class="preview-badges" id="previewBadges"></div>
+                <p class="preview-price" id="previewPrice"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bk-step">
+            <div class="bk-step-hdr">
+              <span class="bk-step-num">2</span>
+              <div>
+                <h3>Add-ons &amp; Extras</h3>
+                <p>Enhance your experience</p>
+              </div>
+            </div>
+            <div class="addons-grid">
+              <label class="addon-card">
+                <input type="checkbox" name="with_driver" id="withDriver" value="1" />
+                <div class="addon-body">
+                  <div class="addon-icon"><i class="fas fa-user-tie"></i></div>
+                  <div class="addon-info">
+                    <strong>With Driver</strong>
+                    <span>Professional chauffeur</span>
+                  </div>
+                  <div class="addon-price">+₹500<small>/day</small></div>
+                </div>
+              </label>
+              <label class="addon-card">
+                <input type="checkbox" name="extras_gps" id="gps" value="1" />
+                <div class="addon-body">
+                  <div class="addon-icon"><i class="fas fa-location-dot"></i></div>
+                  <div class="addon-info">
+                    <strong>GPS Navigation</strong>
+                    <span>Never get lost</span>
+                  </div>
+                  <div class="addon-price">+₹100<small>/day</small></div>
+                </div>
+              </label>
+              <label class="addon-card">
+                <input type="checkbox" name="extras_child_seat" id="childSeat" value="1" />
+                <div class="addon-body">
+                  <div class="addon-icon"><i class="fas fa-baby"></i></div>
+                  <div class="addon-info">
+                    <strong>Child Seat</strong>
+                    <span>Safety for little ones</span>
+                  </div>
+                  <div class="addon-price">+₹150<small>/day</small></div>
+                </div>
+              </label>
+              <label class="addon-card">
+                <input type="checkbox" name="extras_insurance" id="insurance" value="1" />
+                <div class="addon-body">
+                  <div class="addon-icon"><i class="fas fa-shield-halved"></i></div>
+                  <div class="addon-info">
+                    <strong>Full Insurance</strong>
+                    <span>Zero damage liability</span>
+                  </div>
+                  <div class="addon-price">+₹200<small>/day</small></div>
+                </div>
+              </label>
+            </div>
+
+            <div class="discount-row">
+              <input type="text" id="discountCode" name="discount_code" placeholder="Discount code (e.g. WELCOME10)" style="text-transform:uppercase;flex:1" />
+              <button type="button" class="btn-apply" id="applyDiscount" onclick="applyDiscount()">Apply</button>
+            </div>
+            <div id="discountMsg" class="discount-msg"></div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bk-step">
+            <div class="bk-step-hdr">
+              <span class="bk-step-num">3</span>
+              <div>
+                <h3>Your Details</h3>
+                <p>We'll use these to confirm your booking</p>
+              </div>
+            </div>
+            <div class="bk-fields">
+              <div class="bk-field full">
+                <label for="custName">Full Name <span class="req">*</span></label>
+                <input type="text" id="custName" name="customer_name" placeholder="Your full name" required />
+              </div>
+              <div class="bk-field">
+                <label for="custPhone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="custPhone" name="customer_phone" placeholder="98765 43210" maxlength="10" required />
+                <small id="phoneHint" style="display:none;color:#e74c3c;font-size:0.78rem;margin-top:4px"></small>
+              </div>
+              <div class="bk-field">
+                <label for="custEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="custEmail" name="customer_email" placeholder="your@email.com" required />
+              </div>
+              <div class="bk-field full">
+                <label for="specialReq">Special Requirements</label>
+                <textarea id="specialReq" name="special_requirements" rows="3" placeholder="Any special requests, pickup location, etc."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-confirm" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Confirm Booking
+          </button>
+          <p class="form-note"><i class="fas fa-info-circle"></i> You'll receive a WhatsApp confirmation within 30 minutes.</p>
+
+        </form>
+      </div>
+
+      <!-- RIGHT: Price Summary -->
+      <div class="booking-summary-col">
+        <div class="price-card" id="priceSummary">
+          <div class="price-card-hdr">
+            <i class="fas fa-receipt"></i>
+            <h3>Price Summary</h3>
+          </div>
+          <div id="priceSummaryContent">
+            <p class="price-placeholder"><i class="fas fa-car"></i> Select a car and dates to see pricing</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</section><!-- /page-booking -->
+
+<!-- ============================================================
+  PAGE: WHY US
+============================================================ -->
+<section class="page-section why-section" id="page-why-us">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">Why Choose Us</span>
+      <h2>The Srivari Travels Difference</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-star"></i></div>
+        <h3>Premium Fleet</h3>
+        <p>Well-maintained, regularly serviced vehicles from leading brands.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-clock"></i></div>
+        <h3>On-Time Delivery</h3>
+        <p>Your car arrives exactly when and where you need it.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+        <h3>Best Prices</h3>
+        <p>Transparent pricing with no hidden fees. What you see is what you pay.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-phone-volume"></i></div>
+        <h3>24/7 Support</h3>
+        <p>Our team is always a call or WhatsApp message away.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-user-check"></i></div>
+        <h3>Verified Drivers</h3>
+        <p>All drivers are licensed, verified, and trained professionally.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-map-pin"></i></div>
+        <h3>Pan-India Service</h3>
+        <p>Available across Tamil Nadu and major cities in India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</section><!-- /page-why-us -->
+
+<!-- ============================================================
+  PAGE: BOOKING STATUS
+============================================================ -->
+<section class="page-section status-section" id="page-status">
+  <div class="section-container" style="max-width:600px">
+    <div class="section-header">
+      <h2>Track Your Booking</h2>
+      <p>Enter your Booking ID to check the status of your reservation</p>
+    </div>
+    <div class="status-lookup-box">
+      <div class="status-input-row">
+        <input type="text" id="statusInput" placeholder="e.g. SVT-20240001" maxlength="20"
+               onkeydown="if(event.key==='Enter') lookupBooking()" />
+        <button class="status-search-btn" onclick="lookupBooking()">
+          <i class="fas fa-search"></i> Check
+        </button>
+      </div>
+      <div id="statusResult" style="margin-top:24px"></div>
+    </div>
+  </div>
+</section><!-- /page-status -->
+
+<!-- ============================================================
+  PAGE: CONTACT
+============================================================ -->
+<section class="page-section contact-section" id="page-contact">
+  <div class="section-container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Have questions? Our team is ready to help you plan the perfect journey.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong>Call Us</strong>
+              <a href="tel:+919876543210">+91 98765 43210</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:info@srivaritravels.com">info@srivaritravels.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-location-dot"></i>
+            <div>
+              <strong>Location</strong>
+              <span>Chennai, Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-brand">
+        <div class="brand-card">
+          <i class="fas fa-car-side brand-icon"></i>
+          <h3>Srivari Travels</h3>
+          <p>Premium car rental service since 2015. Trusted by thousands of happy customers across India.</p>
+          <div class="brand-badges">
+            <span><i class="fas fa-check-circle"></i> ISO Certified</span>
+            <span><i class="fas fa-check-circle"></i> 5★ Rated</span>
+            <span><i class="fas fa-check-circle"></i> 24/7 Available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</section><!-- /page-contact -->
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>&copy; 2024 Srivari Travels. All rights reserved.</p>
+    <p>Made with <i class="fas fa-heart" style="color:#e74c3c"></i> in India</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+  FLOATING WHATSAPP BUTTON
+============================================================ -->
+<a class="whatsapp-float" href="https://wa.me/919876543210?text=Hello%20Srivari%20Travels!%20I'd%20like%20to%20book%20a%20car." target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="wa-tooltip">Chat with us!</span>
+</a>
+
+<!-- Support Widget -->
+<div class="support-widget" id="supportWidget">
+  <button class="support-fab" onclick="toggleSupport()" aria-label="Customer Support">
+    <i class="fas fa-headset"></i>
+    <span class="support-fab-label">Support</span>
+  </button>
+  <div class="support-popup" id="supportPopup">
+    <div class="support-popup-hdr">
+      <span><i class="fas fa-headset"></i> Need Help?</span>
+      <button onclick="toggleSupport()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="support-popup-body">
+      <a class="support-opt" id="supportCallBtn" href="#">
+        <div class="support-opt-icon phone"><i class="fas fa-phone"></i></div>
+        <div>
+          <strong>Call Us</strong>
+          <span id="supportPhoneLabel">Loading...</span>
+        </div>
+        <i class="fas fa-chevron-right sup-arr"></i>
+      </a>
+      <a class="support-opt" id="supportEmailBtn" href="#">
+        <div class="support-opt-icon email"><i class="fas fa-envelope"></i></div>
+        <div>
+          <strong>Email Us</strong>
+          <span id="supportEmailLabel">Loading...</span>
+        </div>
+        <i class="fas fa-chevron-right sup-arr"></i>
+      </a>
+      <a class="support-opt" id="supportWaBtn" href="#" target="_blank">
+        <div class="support-opt-icon wa"><i class="fab fa-whatsapp"></i></div>
+        <div>
+          <strong>WhatsApp</strong>
+          <span id="supportWaLabel">Loading...</span>
+        </div>
+        <i class="fas fa-chevron-right sup-arr"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  SUCCESS MODAL
+============================================================ -->
+<div class="modal-overlay" id="successModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-icon success"><i class="fas fa-check-circle"></i></div>
+    <h2>Booking Confirmed!</h2>
+    <p id="modalMsg">Your booking has been submitted successfully.</p>
+    <div id="modalBookingId" class="modal-booking-id"></div>
+    <div class="modal-actions">
+      <a id="modalWaBtn" href="#" target="_blank" class="btn-wa-confirm" style="display:none">
+        <i class="fab fa-whatsapp"></i> Message Us on WhatsApp
+      </a>
+      <button class="btn-primary" onclick="closeModal()">
+        <i class="fas fa-home"></i> Back to Home
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

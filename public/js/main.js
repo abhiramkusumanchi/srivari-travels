@@ -18,7 +18,7 @@ window.addEventListener('scroll', () => {
 
 // ── Mobile menu ────────────────────────────────────────────
 function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
 
 // Close menu when link clicked
@@ -50,6 +50,8 @@ function showPage(name) {
   if (name === 'fleet') loadCars();
   // Close mobile menu
   document.getElementById('navLinks').classList.remove('open');
+  const mm = document.getElementById('mobileMenu');
+  if (mm) mm.classList.remove('open');
 }
 
 // ── Scroll to booking ──────────────────────────────────────
@@ -541,3 +543,60 @@ document.getElementById('custPhone').addEventListener('input', function () {
 // Pre-load cars in background so booking dropdown is populated
 loadCars();
 loadSupportInfo();
+
+// ── AI Chatbot ─────────────────────────────────────────────
+let aiChatHistory = [];
+
+function toggleAIChat() {
+  const popup = document.getElementById('aiChatPopup');
+  const badge = document.getElementById('aiChatBadge');
+  popup.classList.toggle('open');
+  if (badge) badge.style.display = 'none';
+}
+
+async function sendAIMessage() {
+  const input = document.getElementById('aiChatInput');
+  const messages = document.getElementById('aiChatMessages');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  // User bubble
+  messages.innerHTML += `<div class="ai-msg ai-msg-user"><div class="ai-msg-bubble">${escapeHtml(msg)}</div></div>`;
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+
+  // Typing indicator
+  const typingId = 'typing-' + Date.now();
+  messages.innerHTML += `<div class="ai-msg ai-msg-bot ai-msg-typing" id="${typingId}"><div class="ai-msg-bubble">● ● ●</div></div>`;
+  messages.scrollTop = messages.scrollHeight;
+
+  // Add to history
+  aiChatHistory.push({ role: 'user', parts: [{ text: msg }] });
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, history: aiChatHistory.slice(-10) })
+    });
+    const data = await res.json();
+    const reply = data.reply || 'Sorry, I could not get a response.';
+
+    // Remove typing indicator
+    document.getElementById(typingId)?.remove();
+
+    // Bot bubble
+    messages.innerHTML += `<div class="ai-msg ai-msg-bot"><div class="ai-msg-bubble">${reply.replace(/\n/g,'<br>')}</div></div>`;
+    messages.scrollTop = messages.scrollHeight;
+
+    aiChatHistory.push({ role: 'model', parts: [{ text: reply }] });
+  } catch {
+    document.getElementById(typingId)?.remove();
+    messages.innerHTML += `<div class="ai-msg ai-msg-bot"><div class="ai-msg-bubble">⚠️ Network error. Please try again.</div></div>`;
+    messages.scrollTop = messages.scrollHeight;
+  }
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}

@@ -17,7 +17,10 @@ const compression = require('compression');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
-const DB_PATH = path.join(__dirname, 'srivari.db');
+// Use /data volume on Railway (persistent), fallback to local for dev
+const DB_PATH = process.env.RAILWAY_VOLUME_MOUNT_PATH
+  ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, 'srivari.db')
+  : path.join(__dirname, 'srivari.db');
 
 // ─────────────────────────────────────────────
 // PURE-JS SQLITE WRAPPER (mimics better-sqlite3 sync API)
@@ -236,6 +239,74 @@ function requireAuth(req, res, next) {
   if (req.session?.adminLoggedIn) return next();
   res.status(401).json({ error: 'Unauthorized' });
 }
+
+// ─────────────────────────────────────────────
+// PUBLIC API – AI CHATBOT (Gemini)
+// ─────────────────────────────────────────────
+app.post('/api/chat', async (req, res) => {
+  try {
+    const { message, history = [] } = req.body;
+    if (!message) return res.status(400).json({ error: 'Message required' });
+
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey) return res.json({ reply: "AI assistant is not configured yet. Please contact us at 9391661915." });
+
+    // Build fleet context from DB
+    const cars = db.prepare('SELECT name, type, seats, transmission, price_per_day FROM cars WHERE available=1').all()
+      .map(c => `${c.name} (${c.type}, ${c.seats} seats, ${c.transmission}, ₹${c.price_per_day}/day)`).join('\n');
+
+    const systemPrompt = `You are a helpful booking assistant for Srivari Travels, a premium car rental company in India.
+
+Available Cars:
+${cars || 'Check our fleet page for available cars'}
+
+Services: Self-drive and with chauffeur options available.
+Add-ons: GPS Navigation (+₹100/day), Child Seat (+₹150/day), Full Insurance (+₹200/day), Driver (+₹500/day)
+Support: Call/WhatsApp 9391661915 | Email: eeswararaokusumanchi@gmail.com
+
+Rules:
+- Be helpful, friendly and concise
+- Help customers choose the right car based on their needs
+- Guide them to book via the "Book Now" section
+- Answer in the same language the customer uses (English or Telugu or Hindi)
+- Keep replies short (2-4 sentences max)`;
+
+    // Build messages in OpenAI format (Groq is OpenAI-compatible)
+    const messages = [
+      { role: 'system', content: systemPrompt },
+      ...history.map(h => ({
+        role: h.role === 'model' ? 'assistant' : h.role,
+        content: h.parts ? h.parts[0].text : (h.content || '')
+      })),
+      { role: 'user', content: message }
+    ];
+
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.1-8b-instant',
+        messages,
+        max_tokens: 300,
+        temperature: 0.7
+      })
+    });
+
+    const data = await response.json();
+    if (data.error) {
+      console.error('Groq API error:', JSON.stringify(data.error));
+      return res.json({ reply: "AI assistant is temporarily unavailable. Please contact us at 9391661915." });
+    }
+    const reply = data?.choices?.[0]?.message?.content || "Sorry, I couldn't process that. Please try again.";
+    res.json({ reply });
+  } catch (err) {
+    console.error('Chat error:', err.message);
+    res.json({ reply: "Sorry, I'm having trouble right now. Please contact us directly." });
+  }
+});
 
 // ─────────────────────────────────────────────
 // PUBLIC API – SUPPORT CONTACT

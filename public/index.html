@@ -43,6 +43,15 @@
       <span></span><span></span><span></span>
     </button>
   </div>
+  <!-- Mobile dropdown menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');return false" data-page="home"><i class="fas fa-home"></i> Home</a>
+    <a href="#" onclick="showPage('fleet');return false" data-page="fleet"><i class="fas fa-car"></i> Our Fleet</a>
+    <a href="#" onclick="showPage('booking');return false" data-page="booking"><i class="fas fa-calendar-check"></i> Book Now</a>
+    <a href="#" onclick="showPage('why-us');return false" data-page="why-us"><i class="fas fa-star"></i> Why Us</a>
+    <a href="#" onclick="showPage('status');return false" data-page="status"><i class="fas fa-search"></i> My Booking</a>
+    <a href="#" onclick="showPage('fleet');return false" class="mobile-book-btn"><i class="fas fa-arrow-right"></i> Book a Car</a>
+  </div>
 </nav>
 
 <!-- ============================================================
@@ -486,14 +495,14 @@
             <i class="fab fa-whatsapp"></i>
             <div>
               <strong>WhatsApp</strong>
-              <a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a>
+              <a href="https://wa.me/919391661915" target="_blank">+91 93916 61915</a>
             </div>
           </div>
           <div class="contact-item">
             <i class="fas fa-phone"></i>
             <div>
               <strong>Call Us</strong>
-              <a href="tel:+919876543210">+91 98765 43210</a>
+              <a href="tel:+919876543210">+91 93916 61915</a>
             </div>
           </div>
           <div class="contact-item">
@@ -540,10 +549,39 @@
 <!-- ============================================================
   FLOATING WHATSAPP BUTTON
 ============================================================ -->
-<a class="whatsapp-float" href="https://wa.me/919876543210?text=Hello%20Srivari%20Travels!%20I'd%20like%20to%20book%20a%20car." target="_blank" aria-label="Chat on WhatsApp">
+<a class="whatsapp-float" href="https://wa.me/919391661915?text=Hello%20Srivari%20Travels!%20I'd%20like%20to%20book%20a%20car." target="_blank" aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
   <span class="wa-tooltip">Chat with us!</span>
 </a>
+
+<!-- AI Chatbot Widget -->
+<div class="ai-chat-widget" id="aiChatWidget">
+  <button class="ai-chat-fab" onclick="toggleAIChat()" title="AI Assistant">
+    <i class="fas fa-robot"></i>
+    <span class="ai-chat-badge" id="aiChatBadge" style="display:none">1</span>
+  </button>
+  <div class="ai-chat-popup" id="aiChatPopup">
+    <div class="ai-chat-header">
+      <div class="ai-chat-header-info">
+        <div class="ai-chat-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <strong>Srivari AI Assistant</strong>
+          <span>Ask me anything about our cars</span>
+        </div>
+      </div>
+      <button onclick="toggleAIChat()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="ai-msg ai-msg-bot">
+        <div class="ai-msg-bubble">👋 Hi! I'm your Srivari Travels assistant. Ask me about our cars, pricing, or help choosing the right vehicle for your trip!</div>
+      </div>
+    </div>
+    <div class="ai-chat-input-row">
+      <input type="text" id="aiChatInput" placeholder="Ask about cars, prices, booking..." onkeydown="if(event.key==='Enter') sendAIMessage()" maxlength="300" />
+      <button class="ai-send-btn" onclick="sendAIMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
 
 <!-- Support Widget -->
 <div class="support-widget" id="supportWidget">
